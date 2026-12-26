@@ -94,6 +94,15 @@ const UserProgressionSchema = new mongoose.Schema(
         luckyDrawWon: {
           type: Boolean,
           default: false
+        },
+        // Admin moved the student to the next level without a lucky draw
+        manuallyAccepted: {
+          type: Boolean,
+          default: false
+        },
+        acceptedAt: {
+          type: Date,
+          default: null
         }
       }
     ]

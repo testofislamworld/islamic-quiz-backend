@@ -17,6 +17,7 @@ const bankAccountRoute = require("../routers/bankAccountRoutes");
 const certificateRoute = require("../routers/certificateRoutes");
 const progressionRoute = require("../routers/userProgressionRoutes");
 const luckyDrawRoute = require("../routers/luckyDrawRoutes");
+const studentRequestRoute = require("../routers/studentRequestRoutes");
 
 const cloudinary = require('cloudinary').v2;
 
@@ -58,6 +59,7 @@ app.use("/api/bankaccount", bankAccountRoute);
 app.use("/api/certificate", certificateRoute);
 app.use("/api/progression", progressionRoute);
 app.use("/api/luckydraw", luckyDrawRoute);
+app.use("/api/student-request", studentRequestRoute);
 /////////////////////////////////////////////////
 
 

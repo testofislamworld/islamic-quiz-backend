@@ -505,7 +505,7 @@ exports.getUserUpcomingLuckyDraws = tryCatchHandler(async (req, res) => {
 
   // Get the categories the user has completed with 100% in all quizzes
   const completedCategories = userProgression.categoryCompletions
-    .filter((cc) => !cc.luckyDrawWon)
+    .filter((cc) => !cc.luckyDrawWon && !cc.manuallyAccepted)
     .map((cc) => cc.category);
 
   // Find upcoming lucky draws for those categories
@@ -546,6 +546,10 @@ async function updateEligibleUsers(luckyDrawId, categoryId) {
             completed: true
           }
         }))
+      },
+      // Students the admin already moved to the next level stay out of the draw
+      categoryCompletions: {
+        $not: { $elemMatch: { category: categoryId, manuallyAccepted: true } }
       }
     });
 
